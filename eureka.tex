@@ -1,0 +1,48 @@
+% Shared preamble for the local research manuscripts. Compile from the paper's folder.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{enumitem,xcolor,graphicx,fancyhdr}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=10mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{sea}{HTML}{006561}
+\definecolor{quiet}{HTML}{485D70}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Research draft for verification}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}\shorttitle}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}Research draft\quad\textbar\quad 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{quiet}Eureka\quad\textperiodcentered\quad\seriesname}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2.5pt,topsep=4pt,leftmargin=1.7em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newtheoremstyle{main}{8pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\paperheading}[2]{%
+\noindent{\sffamily\bfseries\color{sea}\small #1\par}\vspace{5pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{11pt}}
+\newenvironment{summary}{\par\begingroup\small\noindent\textbf{Abstract.}\ }{\par\endgroup\vspace{5pt}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\ }
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\hspace{.23em}#1}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{Hexagon\hspace{.23em}#1}}
+\newcommand{\draftnote}{\topic{Research status}This manuscript was developed with AI assistance, including generation of arguments and checks. It is a working draft for mathematical review. No external refereeing or priority determination has taken place.}

@@ -1,0 +1,104 @@
+\section{Matching examples}\label{sec:lower}
+
+We prove lower bounds even when competitors in the first two families
+are allowed any failure probability. In each construction the slack is
+at least $\sigma$ and zero means may be appended.
+
+\subsection{Many narrow marginals}
+Let $k=n-1$, $t=\varepsilon/16$, $L_0=\log(8/\varepsilon)$ and
+\[
+ r=\min\left\{r_0,\ t\max(1,\sqrt{k/(2L_0)})\right\}.
+\]
+Given a slack $s$ and a cap $r_0$ specified below, give the first
+variable mean $m=1-s-r$ and support $\{0,1-r+t\}$. Each of the $k$
+remaining variables independently has equal mass at $0$ and $2r/k$.
+Their sum $T$ has mean $r$. If $r\le t$, the event $T<r-t$ is empty.
+Otherwise the Rademacher bound gives
+\[
+ \Pp(T<r-t)\le\exp(-kt^2/(2r^2))\le\varepsilon/8.
+\]
+This follows from the exponential Markov bound for the signed sum
+with weights $r/k$, using $\cosh x\le\exp(x^2/2)$. Since $2r<1$,
+\[
+ p=1-\frac{m}{1-r+t}+\frac{m}{1-r+t}\Pp(T<r-t)
+ \le\frac{s}{1-r}+\frac{t}{1-r}+\varepsilon/8.
+\]
+Every continuous template has a low atom at most $r/k$ in each small
+coordinate, and any high atom there is at least $s$. We always have
+$3r/k<s$. Transport from $2r/k$ costs at least $r/k$ per unit mass.
+Hence the total distance is at least $r/2$.
+
+\header{At and above the transition.}
+Take $s=\max(\sigma,1/2)$, so $2s-1=h$. Define
+\[
+ R=\min\left\{1-s,\frac{\varepsilon}{\sqrt{\varepsilon}+h}\right\},
+ \qquad r_0=R/16 .
+\]
+This ensures $m>0$. The fully active vertex is optimal by
+Lemma~\ref{lem:all}, so the extra cost of using only the first
+coordinate is
+\begin{align*}
+ \frac{s}{1-r}-q_* &=
+ \frac{s}{1-r}-(s+r)(1-r/k)^k\\
+ &\le\frac{s}{1-r}-(s+r)(1-r)
+  = \frac{r(h+(2-s)r-r^2)}{1-r}
+  \le 2hr+4r^2 .
+\end{align*}
+As $hR\le\varepsilon$ and $R^2\le\varepsilon$, we obtain
+$\Delta\le\varepsilon$. This proves a lower bound of order
+$\min\{R,a_n(\varepsilon)\}$ with absolute constants.
+
+\header{Below the transition.}
+If $\sigma<1/2$, also take $s=\sigma$ and
+$r_0=\min\{g/8,\sigma/8,1/32\}$. Now $m>1/2$.
+A vertex omitting the first coordinate has probability at least
+$s/(s+r)>s/(1-r)$ by the product bound. With this coordinate active,
+the derivative of $\log F$ in any other coordinate is positive,
+as $m/(D_z-m)\ge m/(1-m)>1$. Thus $q_*=s/(1-r)$ and again
+$\Delta\le\varepsilon$. We get a lower bound of order
+$\min\{g,a_n(\varepsilon)\}$ with constants depending only on
+$\sigma_0$. Its maximum with the preceding bound gives the continuous
+lower estimate in \eqref{eq:mod}.
+
+\subsection{The cost of selecting a vertex}
+Use the same $s=\max(\sigma,1/2)$ and $R$ as above. Set $a=R/16$.
+Take just two positive means $(1-s-a,a)$ and
+$z=(1-s-a,a/2,0,\ldots,0)$. If $X$ has law $N_z$, then
+\begin{align*}
+ \Delta
+ &=\frac{(s+a/2)(1-a)}{(1-a/2)^2}-(s+a)(1-a)\\
+ &=\frac{1-a}{(1-a/2)^2}
+       \big[(s-1/2)a+(1-s/4)a^2-a^3/4\big]
+ \le ha/2+a^2\le\varepsilon .
+\end{align*}
+The second low atom is $a/2$ with probability at least $1/2$.
+Every vertex has that coordinate constant at $a$ or supported on
+zero and a value at least $s$. This costs at least $a/4$ in transport.
+When $\sigma\ge1/2$, $R=L_\sigma$ and this proves both remaining
+bounds. When $\sigma<1/2$, $R=\sqrt\varepsilon$ for small
+$\varepsilon$. Its maximum with the continuous lower bound has order
+$\min\{a_n(\varepsilon)+\sqrt\varepsilon,L_\sigma\}$.
+
+\subsection{Switching the exact optimizer in two dimensions}
+For $\sigma<1/2$, put $a=g/8$,
+\[
+ s_*=\frac{(1-a)^2}{2-a},\qquad
+ s=s_*+\min\{\varepsilon/8,a/16\}.
+\]
+Here $1/2-s_*=a(3-2a)/(2(2-a))$ lies between $a/2$ and $a$,
+so $\sigma<s<1/2$ and $1-s-a>a$. Use means $(1-s-a,a)$.
+The singleton on the first coordinate has smaller probability than
+the other singleton. Its excess over the fully active probability is
+\[
+ \frac{s}{1-a}-(s+a)(1-a)
+ =\frac{a(2-a)}{1-a}(s-s_*)\in(0,\varepsilon].
+\]
+Thus the full vertex is the unique optimizing law. Use the first
+singleton as the competing input. Its second coordinate is constant
+at $a$, so the distance to the optimizer is at least $2a(1-a)$.
+This gives at least $7g/32$. The previous example gives $R/64$.
+For every $0<\varepsilon\le1/16$ and $0<\sigma<1$, we have
+$L_\sigma\le g+R$. Thus
+$L_\sigma\le(32/7+64)\mathcal E_n(\varepsilon)
+\le70\mathcal E_n(\varepsilon)$, also when $g=0$.
+This completes the proof of Theorem~\ref{thm:mod}.

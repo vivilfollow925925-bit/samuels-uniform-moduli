@@ -1,0 +1,100 @@
+\section{Rounding and the critical slack}
+
+\begin{lemma}[Rounding with one uniform variable]\label{lem:round}
+For any $z$ there exists a vertex $U^A$ with $q_A\le F(z)$ and
+\[
+ d(N_z,M_A)\ls\sqrt{\log(F(z)/q_A)} .
+\]
+\end{lemma}
+\begin{proof}
+If every $z_i<\sigma/2$, move the entries towards their upper endpoints
+until reaching all of them or moving total mass $\sigma/4$. On this path
+$\max_i z_i\le3\sigma/4$, hence
+\[
+ -\partial_i\log F(z)
+ =\frac{1-\sum_{j\ne i}z_j/(D_z-z_j)}{D_z}
+ \ge\frac{\delta-\max_j z_j}{D_z(D_z-\max_j z_j)}
+ \ge\sigma/4.
+\]
+If the endpoint is reached, use it and the Lipschitz bound from
+Proposition~\ref{prop:continuous}. A linear bound by the log difference
+also implies the stated square root bound since all probabilities here
+belong to $[\sigma,1]$. Otherwise $\log(F(z)/q_*)\ge\sigma^2/16$, so
+any optimal vertex works using $d\le2$.
+
+Suppose now that $z_i\ge\sigma/2$ for some $i$. Let $V$ be uniform on
+$[0,1]$ and $U_j=\mu_j\one_{\{V\le z_j/\mu_j\}}$, omitting zero means.
+Put $T=\sum_j U_j$, $s_j=z_j/D_z$, and $R_j=U_j-s_jD_U$.
+Since $\E U_j=z_j$ and $\E D_U=D_z$, the perspective of the strongly
+concave function $t\mapsto\log(1-t)$ gives
+\begin{equation}\label{eq:roundgap}
+ D_z\log F(z)-\E[D_U\log F(U)]
+ \ge\tfrac12\sum_j\E[R_j^2/D_U]
+ \ge\tfrac12\sum_j\E R_j^2 .
+\end{equation}
+For example apply the tangent bound with quadratic remainder
+$-(t-s_j)^2/2$ at $s_j$ to each $t=U_j/D_U$ and take expectations
+weighted by $D_U$.
+
+On $\{U_i=0\}$ we have $|R_i|\ge s_i\sigma\ge\sigma^2/2$.
+Thus $\Var(U_i)\le\Pp(U_i=0)\ls\E R_i^2$ and from
+$s_i(T-\E T)=U_i-z_i-R_i$ we obtain $\Var(T)\ls\E R_i^2$.
+For thresholds $a\le b$ a direct integration gives
+\[
+ \E|(\one_{\{V\le a\}}-a)(\one_{\{V\le b\}}-b)|
+ =a(1-b)(1+2b-2a)\le3a(1-b).
+\]
+The last right-hand side is three times the covariance. Summing over
+pairs yields $\E\|U-z\|_1^2\le3\Var(T)$. By \eqref{eq:roundgap} and
+$D_U\le1$ we conclude
+\[
+ \E\left[D_U\left(\log F(U)+c_\sigma\|U-z\|_1^2\right)\right]
+  \le D_z\log F(z)
+\]
+for some $c_\sigma>0$. Select a vertex no larger than the weighted
+average and use $d(N_z,N_U)\le4\|U-z\|_1$.
+\end{proof}
+
+\begin{lemma}[All-active region]\label{lem:all}
+When $M=\max_i\mu_i\le\delta$, the fully active vertex is optimal.
+Write $W=d(\Law(X),M_{[n]})$. If $\delta-M\ge c>0$ then
+$W\lesssim_{\sigma,c}\Delta$. If $\sigma\ge1/2$ then
+$W\ls\sqrt{\Delta}$.
+\end{lemma}
+\begin{proof}
+For $0\le z\le\bx$, differentiation gives
+\[
+ -\partial_i\log F(z)\ge
+ \frac{\delta-M+z_i}{D_z(D_z-M)}\ge \delta-M+z_i
+\]
+when $D_z>M$. If $D_z=M$, then $z=0$ and $M=\delta$.
+Direct differentiation gives $-\partial_i\log F(0)=1/\delta$,
+which implies the required weaker bound $\delta-M+z_i=0$.
+This proves optimality. Let $L_i=\E(X_i-1)_+$ and $L=\sum_i L_i$.
+Apply Lemma~\ref{lem:cap} after clipping all variables at $1$ and
+add the removed means $L_i$ to the allocated entries, obtaining a
+vector $y$ with $\sum_i y_i=\sum_i\mu_i-e$ and
+\[
+ p\ge F(y)\prod_i(1+L_i/(D_y-y_i))\ge F(y)(1+L).
+\]
+Integrating the derivative bound yields
+\[
+ \Delta/q_*\ge L+(\delta-M)e+\tfrac12\sum_i(\mu_i^2-y_i^2).
+\]
+
+For completeness we give the transport comparison. The cost at
+coordinate $i$ divided by two is the first moment of its lowest
+$1-\mu_i$ mass, plus $L_i$, by quantile coupling and equality of the
+means. Fix $S-X_i=t$ under $\Fail$. If $\Pp(X_i<1-t)\ge1-\mu_i$,
+the bottom first moment is at most
+$(1-\mu_i)\E[X_i\mid\Fail,S-X_i=t]$ by independence and truncation.
+Otherwise the top $\mu_i$ mass lies above or at $1-t$, making the bottom
+moment at most $\mu_i t$. Sum both nonnegative bounds, average over
+$t$ given $\Fail$, then sum over $i$ to obtain $W/2\le 2e+L$.
+
+The first claim follows. For the critical or larger slack let
+$b=\sum_i\mu_i-M$. Then $\delta-M\ge b$. If $e\le2b$,
+$(\delta-M)e\ge e^2/2$. Otherwise the largest coordinate decreases by at
+least $e-b>e/2$ along the path to $y$, whence
+$\sum_i(\mu_i^2-y_i^2)\ge e^2/4$. In both cases the bound follows.
+\end{proof}

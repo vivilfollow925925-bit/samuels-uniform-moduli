@@ -1,0 +1,186 @@
+\section{A dimension-free conditional variance estimate}\label{sec:var}
+
+We will use the following elementary consequences of \cite{han}.
+For a product of means $\bx$ let $e=\E[S\mid\Fail]$, $G=\sum_i\mu_i-e$.
+Theorem 1.2 of \cite{han} implies that there is a vector $z$ with
+$0\le z_i\le\mu_i$, $\sum_i z_i=G$, and $p\ge F(z)$. In fact one
+may use its specified allocation to the largest means first. We record
+a proof for bounded variables so that the quantitative details are explicit.
+
+\begin{lemma}[Capping]\label{lem:cap}
+Suppose all variables are bounded by one. For any $a\ge0$ and replacement
+$X_i\mapsto\min(X_i,a)$, use primes for the updated quantities. Then
+\[
+ G-G'\ge(1-p/p')(1-e).
+\]
+If $\cov(S,X_i\mid\Fail)>0$, some such replacement achieves
+\[
+ e-e'\ge\tfrac12p\,\cov(S,X_i\mid\Fail)>0.
+\]
+The allocation $p\ge F(z)$ described above holds for every such product.
+\end{lemma}
+\begin{proof}
+For the first assertion, let $R=(X_i-a)_+$. The new failure probability
+conditional on $X_i$ decreases weakly with $X_i$. Hence
+$\E[R\mid\Fail']\le\E R$ by the elementary covariance inequality for
+oppositely monotone functions of one scalar. Consequently
+$e'+\E R\ge\E[S\mid\Fail']\ge(p/p')e+(1-p/p')$, as claimed.
+
+For the second assertion recall the cap identity
+of \cite[Lemma 2.5]{han}. Write $T=S-X_i$,
+$g(x)=\E[(e-T-x)\one_{\{T+x<1\}}]$, and let $P,P_a$ be the laws of
+$X_i$ and its cap. Let $\nu$ have distribution function
+$f(t)=\E[X_i\mid X_i>t]-\mu_i$ on $0\le t<\operatorname{ess\,sup}X_i$,
+extended by its limiting value up to $1$ and set to zero below $0$.
+For a constant variable take the zero measure. In every case the
+measure is nonnegative with mass at most one. On $[0,1)$ we have the
+signed measure identity
+\[
+ \int (P_a-P)\,\dd\nu(a)=(\mu_i-x)\,\dd P(x).
+\]
+Indeed on $[0,t]$ the left side equals $\Pp(X_i>t) f(t)$, the same as
+the right side. Integrating $g$, which vanishes for $x\ge1$, gives
+\[
+ p\,\cov(S,X_i\mid\Fail)=\int p_a(e-e_a)\,\dd\nu(a).
+\]
+Since $p_a\le1$ this proves the second assertion.
+
+To recover the allocation, while the conditional variance is positive
+choose a coordinate of conditional covariance at least the variance
+divided by $n$, and perform the indicated cap. After each step the
+conditional mean decreases. At step $k$ record $G_k-G_{k+1}$ on the
+changed coordinate. This amount is nonnegative and at most its mean
+decrease. In an infinite recursion the conditional variance tends to
+zero, since $p_k\ge p>0$ and the decreases in $e_k$ are summable.
+Each coordinate decreases to a limit, and the events $\{S_k<1\}$
+increase to the limiting failure event. Dominated convergence therefore
+gives a terminal law with constant conditional sum $e_f$.
+
+Its essential infimum is $e_f$. By independence the sum of the coordinate
+essential infima is also $e_f$. On failure every variable is at its
+essential infimum, and each atom there has positive probability. Any
+increase above this value must be at least $1-e_f$ almost surely, by
+holding all other coordinates at their lower atoms. Markov's inequality
+thus gives a terminal product lower bound with factors
+$1-(\mu_i^f-\operatorname{ess\,inf} X_i^f)/(1-e_f)$.
+Add each terminal numerator to the amounts already recorded on that
+coordinate. The resulting $z_i$ are at most the original means, and sum
+to $G$ by telescoping. Multiplying the first assertion along the sequence,
+replacing each denominator $1-e_k$ by the smaller $1-e$, and using
+$\prod_j(1-v_j)\ge1-\sum_j v_j$ for the nonnegative fractions on each
+coordinate proves $p\ge F(z)$. The same argument works by limits of
+finite products.
+\end{proof}
+
+The allocation extends to unbounded variables if needed. Clip at $1$,
+which preserves $p,e$ and increases the slack by
+$L=\sum_i\E(X_i-1)_+$. Adding each removed mean back to its allocated
+entry preserves the denominator $1-e$ and can only decrease the product.
+
+\begin{lemma}[Cost of a strict cap]\label{lem:safe}
+If a cap in Lemma~\ref{lem:cap} decreases $e$ by $u>0$, then
+$p-q_*\ge \sigma G u/4$.
+\end{lemma}
+\begin{proof}
+We first give a deterministic inequality valid for every vector $z$ in
+the box. Define $\Phi(z)=D_z\log F(z)$. Differentiating in a single
+coordinate gives
+\begin{equation}\label{eq:phi}
+ \partial_{ii}^2\Phi(z)=
+ -\frac{1}{D_z}\left(1+\sum_{j\ne i}
+        \frac{z_j^2}{(D_z-z_j)^2}\right)\le-1 .
+\end{equation}
+By separate concavity, $\Phi(z)-D_z\log q_*\ge0$, since the inequality
+holds at every vertex. Strong concavity along coordinate $i$ gives
+\begin{equation}\label{eq:strong}
+ \log(F(z)/q_*)\ge z_i(\mu_i-z_i)/(2D_z).
+\end{equation}
+
+Now use the allocation of Lemma~\ref{lem:cap} for the new variables,
+denoted by $z'$. Add $G-G'$ to coordinate $i$ to obtain $z$.
+We have $z_i\le\mu_i-u$, and the old and new denominators are
+$D_z=1-e$ and $D_z+u\le1$. By the first part of that lemma,
+\[
+ \begin{split}
+ p&\ge\left(1-\frac{G-G'}{D_z}\right)
+        \prod_j\left(1-\frac{z'_j}{D_z+u}\right)\\
+  &\ge F(z)\left(1+u\sum_j z'_j\right)
+    =F(z)(1+uG').
+ \end{split}
+\]
+Indeed each quotient for replacing $D_z+u$ by $D_z$ is
+$1+uz'_j/[(D_z+u)(D_z-z'_j)]\ge1+uz'_j$, and combining the two factors
+on coordinate $i$ only weakens the bound. If $G'\ge G/2$, use
+$F(z)\ge q_*\ge\sigma$. Otherwise $z_i>G/2$, and \eqref{eq:strong}
+gives the claim.
+\end{proof}
+
+\header{Exact optimizers.}
+For clarity we deduce the equality statement for the original bound
+from the same argument. When all means vanish the conclusion is
+immediate. Otherwise $p=q_*<1$ at equality. Clip at $1$ and write
+$L_i=\E(X_i-1)_+$. If $z$ denotes the allocation after adding back
+the removed means, then
+\[
+ p\ge F(z)\prod_i\big(1+L_i/(D_z-z_i)\big)\ge q_*\big(1+\sum_i L_i\big).
+\]
+Hence no clipping was needed and $G\ge (1-p)(1-e)>0$. A positive
+conditional variance would permit a strict cap by Lemma~\ref{lem:cap},
+contradicting Lemma~\ref{lem:safe}. The terminal argument in the proof
+of Lemma~\ref{lem:cap} gives $z_i=\mu_i-\operatorname{ess\,inf}X_i$
+and $p\ge F(z)\ge q_*$. Equality forces every positive jump above
+the lower atom to have size $1-e$. By \eqref{eq:strong} each $z_i$
+is an endpoint. These are precisely the minimizing vertices.
+
+\begin{prop}[Conditional variances]\label{prop:var}
+Suppose $\max_i\mu_i\ge\sigma/2$ and $\Delta\le\varepsilon$ for
+sufficiently small $\varepsilon$. Then
+\[
+ V:=\Var(S\mid\Fail)\ls\sqrt{\varepsilon},\qquad
+ \sum_i\Var(X_i\mid\Fail)\ls V .
+\]
+\end{prop}
+\begin{proof}
+A singleton containing a maximum mean $M$ gives
+$q_*\le\delta/(\delta+M)$, so $1-p\ge\sigma/4$ for small $\varepsilon$.
+In particular $G\ge(1-p)(1-e)\ge\sigma^2/4$.
+
+Choose a subset of coordinates of total mean $b$, replace it by its sum,
+and clip all resulting variables at $1$. The failure event and conditional
+variables (including the sum of the chosen block) are unchanged there.
+The new slack is still at least $\sigma$, and the preceding lower bound
+on $G$ still holds since it uses only $p,e$. The minimum probability
+for these new means is at least $q_*-b^2/(2\sigma^2)$.
+Indeed clipping can only increase the minimum, since adding nonnegative
+constants to independent variables increases their means and can only
+decrease the failure probability. Before clipping, a vertex treating the
+block as constant can be lifted unchanged. A vertex treating it as active
+can be lifted with the same denominator by activating every member.
+The increase of its value is bounded by $b^2/(2\sigma^2)$ by the two-term
+inclusion-exclusion bound on the product. For a singleton block this
+increase is zero.
+
+Apply Lemmas~\ref{lem:cap} and \ref{lem:safe} to the block, as one
+coordinate. Its covariance with the sum given failure is bounded above by
+$C_\sigma(\varepsilon+b^2)$, and by $C_\sigma\varepsilon$ if it is a
+singleton. For any $a\in(0,1)$ use singletons for all means exceeding
+$a$ and partition the others into blocks of mass at most $2a$ by closing
+each block as soon as its mass reaches $a$. There are $O(1/a)$ blocks
+and singletons. Summing their covariance bounds gives
+$V\ls\varepsilon/a+a$. Set $a=\sqrt\varepsilon$.
+
+For the second assertion, take two independent samples $X,X'$ from the
+conditional law given $\Fail$. For a fixed subset $B$ swap all indicated
+coordinates between the samples, obtaining sums $S_1,S_2$.
+Each recombined vector has density at most $p^{-2}$ relative to the
+original product law, because its two blocks are independent conditional
+marginals from separate samples. Thus
+$\E[(S_j-e)^2\one_{\{S_j<1\}}]\le V/p$ for each $j$.
+At least one of the two sums is below one. The sum of both is unchanged
+by the swap, so $\E(S_j-e)^2\ls V$ for both, by bounding the minimum
+first and then the maximum. Consequently
+$\E(\sum_{i\in B}(X_i-X_i'))^2\ls V$.
+Average also over an independent set $B$ including each index with
+probability $1/2$. For fixed differences $d_i$ this average of squares is
+$[(\sum_i d_i)^2+\sum_i d_i^2]/4$. This proves the second assertion.
+\end{proof}

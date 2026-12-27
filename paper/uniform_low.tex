@@ -1,0 +1,228 @@
+\section{Approximating a continuous template}
+
+We first work when $M=\max_i\mu_i\ge\sigma/2$. All small-error notation
+in this section is uniform in $n$. Put $e_i=\E[X_i\mid\Fail]$ and
+$D_0=1-e$. We have $e_i\le\mu_i$ by monotonicity of the conditional
+failure probability as a function of $X_i$. Since
+$p(1-e)\ge\delta$ and $p\le\delta/(\delta+M)+\varepsilon$,
+\begin{equation}\label{eq:margin}
+ D_0\ge\delta+M-O_\sigma(\varepsilon).
+\end{equation}
+
+\subsection{Splitting into low and high values}
+
+Choose $\eta=\sigma/32$. Split coordinate $i$ at $e_i+D_0-\eta$,
+with the cutoff itself assigned to the high side. Denote the low and
+high probabilities by $q_i',h_i$, their conditional variables by
+$L_i,H_i$, and take these conditional variables independent.
+If the high side has probability zero, take $H_i$ at the cutoff.
+Set
+\[
+ Q=\prod_i q_i',\quad l_i=\E L_i,\quad U_i=L_i-l_i,\quad
+ D=1-\sum_i l_i,\quad z_i=\mu_i-l_i,\quad
+ w=\E\left|\sum_i U_i\right| .
+\]
+Here $0\le l_i\le\mu_i$ and $D=D_z\ge\sigma$.
+
+\begin{lemma}\label{lem:split}
+With $V$ as in Proposition~\ref{prop:var},
+\[
+ Q\ge\sigma/2,\qquad
+ \sum_i\E(L_i-e_i)^2\ls V,\qquad
+ w+|D-D_0|\ls \sqrt V .
+\]
+\end{lemma}
+\begin{proof}
+The conditional probability given $\Fail$ that any coordinate is high
+is at most $\sum_i\Var(X_i\mid\Fail)/(D_0-\eta)^2\ls V$. Thus the
+all-low event has probability at least $p-O_\sigma(V)\ge\sigma/2$.
+For every low value $x$ at coordinate $i$,
+\[
+ \Pp(S-X_i<1-x)\ge p\,\Pp(S-X_i<1-x\mid\Fail)
+                   \ge p(1-O_\sigma(V)).
+\]
+The second inequality uses the margin $\eta$ and the conditional variance
+bound for $S-X_i$ from Proposition~\ref{prop:var}. Independence now gives
+$\E(L_i-e_i)^2\ls\Var(X_i\mid\Fail)$, since $q'_i\ge Q$.
+Their sum bounds the variance of $\sum_i L_i$ by independence, proving
+the estimate for $w$. Finally, on the intersection of $\Fail$ with the
+all-low event, of probability at least $\sigma/2$, the mean square
+deviations of $S$ from $e$ and from $\sum_i l_i$ have unnormalized
+integrals $O_\sigma(V)$, proving the estimate on $D-D_0$.
+\end{proof}
+
+We will use a maximal inequality in a simple form. For independent
+centered $U_j$, the first absolute moment of any subsum is at most $w$
+by conditional Jensen. The probability of reaching a positive level $a$
+in its partial sums is at most $w/a$, by conditioning on the first
+crossing and using Jensen on the rest. If each increment is bounded above
+by $b-2a$, a final value at least $b$ requires this crossing and then a
+further sum of at least $a$. Independence of the remaining increments
+therefore gives probability at most $(w/a)^2$. The same estimate applies
+to the negated variables when their upper increments satisfy the bound.
+
+Set
+\[
+ Z_i=H_i-l_i-D+\sum_{j\ne i}U_j,\qquad
+ m_i=\Pp(Z_i<0),\qquad
+ B=\sum_i h_i(m_i+\E|Z_i|).
+\]
+Thus $Z_i$ is the full sum minus one in the configuration where exactly
+coordinate $i$ is high.
+
+\begin{lemma}[Probability comparison]\label{lem:compare}
+For sufficiently small $\varepsilon$ there are $c_\sigma,C_\sigma>0$
+such that
+\[
+ \log(p/F(z))\ge c_\sigma B-C_\sigma w^2 .
+\]
+\end{lemma}
+\begin{proof}
+We use Lemma~\ref{lem:split} and $V\ls\sqrt{\varepsilon}$.
+Every $U_i$ is at most $D-\eta/2$ when $\varepsilon$ is sufficiently
+small, since $|e_i-l_i|+|D-D_0|\ls\sqrt V$. Hence
+$\Pp(\sum U_i\ge D)\ls w^2$ by the preceding maximal inequality.
+Also $U_j\ge-M$ and $H_i-l_i-D\ge-2\eta$. Except on an event of
+probability $O_\sigma(w^2)$, the sum over $j\ne i$ is at least
+$-M-\eta$, by applying that inequality with $b=M+\eta$ and $a=\eta/2$
+to the negative subsum. Since $Z_i\ge-1$, \eqref{eq:margin} implies
+\begin{equation}\label{eq:neg}
+ \E(Z_i)_-\le(1-c_\sigma)D\,m_i+O_\sigma(w^2).
+\end{equation}
+
+Write $r_i=h_i/q'_i$. Since $Q\ge\sigma/2$, we have
+$\sum_i h_i\le-\log Q$ and $\sum_i r_i\ls1$.
+Considering the all-low and single-high configurations,
+\[
+ p\ge Q\left(1+\sum_i r_i m_i-O_\sigma(w^2)\right),\qquad
+ F(z)=Q\prod_i(1-r_i\E Z_i/D).
+\]
+The identity uses $z_i=h_i(D+\E Z_i)$.
+From the proof of Lemma~\ref{lem:split}, the total probability of
+failure with at least one high coordinate is $O_\sigma(V)$, hence
+$t:=\sum_i r_i m_i\ls V$. Taking logs and using $\log(1-x)\le-x$ for
+$x<1$ gives
+\[
+ \log(p/F(z))\ge
+ \sum_i r_i(m_i+\E Z_i/D)-O_\sigma(t^2+w^2).
+\]
+By \eqref{eq:neg} the sum controls both $t$ and
+$\sum_i r_i\E|Z_i|$ from below up to $O_\sigma(w^2)$.
+Since $t=o_\sigma(1)$ the quadratic term is absorbed.
+\end{proof}
+
+\begin{lemma}[Control of the centered sum]\label{lem:center}
+There is $z'$ in the box with $F(z')\le p$ and
+\begin{equation}\label{eq:center}
+ w+B+\|z'-z\|_1\ls\varepsilon.
+\end{equation}
+Furthermore for some coordinate $i$ one has
+\[
+ \Pp\left(\sum_{j\ne i}U_j<-C_\sigma\varepsilon\right)
+ \ls\varepsilon .
+\]
+\end{lemma}
+\begin{proof}
+As $F(z)\ge q_*$, Lemma~\ref{lem:compare} first implies
+$B\ls\varepsilon+w^2=o_\sigma(1)$. We also have $H:=\sum_i h_i\ge
+1-p-O_\sigma(w^2)\ge\sigma/8$ by the all-low estimate.
+For every $i$,
+\[
+ \E\left|\sum_{j\ne i}U_j\right|\le 2\E|Z_i|
+\]
+by centering and conditional Jensen. Thus for distinct $i,j$,
+$w\le2\E|Z_i|+2\E|Z_j|$, since $\E|U_i|$ is bounded by the absolute
+first moment of the subsum omitting $j$.
+
+Suppose first that $H-\max_i h_i\ge\sigma/32$. Summing the pair
+inequality with weights $h_i h_j$ gives $w\ls B$.
+Lemma~\ref{lem:compare} now gives $F(z)\le p$ and $w+B\ls\varepsilon$
+by absorbing $w^2$. Set $z'=z$.
+Otherwise fix an $i$ maximizing $h_i$. We have $h_i\ge3\sigma/32$ and
+$w\ls B+l_i$ since $\E|U_i|\le2l_i$.
+Moreover $\sum_{j\ne i} z_j\le H-h_i+B\le\sigma/16$
+for small $\varepsilon$. Increase $z_i$ alone to $\mu_i$, obtaining $z'$.
+Throughout this segment
+\[
+ -\partial_i\log F
+ =\frac{1-\sum_{j\ne i} z_j/(D_z-z_j)}{D_z}\ge1/2.
+\]
+Hence $\log(p/F(z'))\ge c_\sigma B+l_i/2-C_\sigma w^2$.
+Since $w=o_\sigma(1)$ and $w\ls B+l_i$, the negative term is absorbed,
+proving $F(z')\le p$ and \eqref{eq:center}.
+
+Finally some $i$ has $m_i+\E|Z_i|\ls\varepsilon$ by averaging with
+the weights $h_i$. Independence and centering imply
+$\E|H_i-l_i-D|\le\E|Z_i|$. With probability at least $1/2$ this shift
+is at most $C_\sigma\varepsilon$ in absolute value. It is independent
+of the subsum, and the desired negative tail is therefore at most $2m_i$.
+\end{proof}
+
+\subsection{Recovering marginal errors from a one-sided tail}
+
+\begin{lemma}[Tilting the signs]\label{lem:tilt}
+Let $U_1,\ldots,U_k$ be independent centered integrable variables,
+$Y=\sum_j U_j$. Suppose $\E|Y|\le b$ and $\Pp(Y<-a)\le t$ with
+$a,b\ge0$ and $0<t<1/16$. Then for an absolute constant $C$,
+\[
+ \sum_j\E|U_j|\le C(a+b)\max\{1,\sqrt{k/\log(1/t)}\}.
+\]
+\end{lemma}
+\begin{proof}
+Put $\rho=\min(1/4,\sqrt{\log(1/t)/(8k)})$. Tilt each marginal
+independently by density
+$1+\rho(\E\operatorname{sgn}(U_j)-\operatorname{sgn}(U_j))$ and denote
+the tilted law by $\mathbb Q$. Then
+\[
+ \E_{\mathbb Q}Y=-\rho\sum_j\E|U_j|,\qquad
+ \mathbb Q(Y<-a)\le \sqrt{t}\,\exp(k\rho^2/2)<1/2,
+\]
+by Cauchy--Schwarz and the second moment bound $(1+\rho^2)^k$
+for the product density.
+
+To bound the centered deviation under $\mathbb Q$, use independent copies
+$U_j'$ under each law, and put $V_j=U_j-U_j'$. These differences are
+independent and symmetric. Introducing independent signs and using
+Cauchy--Schwarz,
+\[
+ \E_{\mathbb Q}|Y-\E_{\mathbb Q}Y|
+ \le \E_{\mathbb Q}|\sum_j V_j|\le \E_{\mathbb Q}\|V\|_2.
+\]
+Each tilted pair has density at most four relative to its original pair.
+One may therefore sample each original pair by retaining the tilted pair
+with probability $1/4$ and otherwise drawing from a residual law,
+independently across indices. The norm of the original difference vector
+dominates the norm obtained by retaining only these selected coordinates
+and zeroing the others. Conditional Jensen in the independent retention
+indicators yields $\E_{\mathbb Q}\|V\|_2\le4\E\|V\|_2$.
+For an absolute constant, $\E\|V\|_2\le\sqrt3\,\E|\sum_j V_j|$ by the
+lower Rademacher inequality. Indeed for a fixed vector the signed sum
+has second moment $\|V\|_2^2$ and fourth moment at most $3\|V\|_2^4$,
+so interpolation gives the claim. Consequently the centered deviation
+under $\mathbb Q$ is at most $8\sqrt3\,b$.
+On an event of $\mathbb Q$-probability at least $1/2$ one has
+$Y\ge-a$. Comparing with its tilted mean yields
+$\rho\sum_j\E|U_j|\le a+16\sqrt3\,b$, which proves the lemma.
+\end{proof}
+
+\begin{prop}\label{prop:continuous}
+If $M\ge\sigma/2$ there is $z'$ with $F(z')\le p$ and
+$d(\Law(X),N_{z'})\ls a_n(\varepsilon)$.
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:tilt} to the subsum in Lemma~\ref{lem:center}
+with $a,b\ls\varepsilon$ and a positive tail bound $t=C_\sigma\varepsilon$. The omitted variable has
+$\E|U_i|\le w$ by conditional Jensen. Thus
+$\sum_j\E|U_j|\ls a_n(\varepsilon)$.
+Couple each low and high side to $l_i$ and $l_i+D$, respectively, then
+adjust the binary probabilities. The total cost is at most
+\[
+ \sum_j\E|U_j|+\sum_i h_i\E|H_i-l_i-D|+\sum_i|z_i-h_iD|
+ \le \sum_j\E|U_j|+2B .
+\]
+Finally $d(N_z,N_{z'})\le4\|z-z'\|_1$ by sharing one uniform variable
+within each pair of corresponding coordinates, independently across pairs. Indeed the base points cost $\|z-z'\|_1$,
+and the jumps cost at most
+$\|z-z'\|_1+2|D_z-D_{z'}|\sum_i z_i/D_z$.
+This proves the claim.
+\end{proof}

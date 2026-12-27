@@ -1,0 +1,65 @@
+{
+  "python": "3.13.15",
+  "files": [
+    {
+      "file": "check.py",
+      "sha256": "15b04baf1bdd0a13a7ac7899dfcc6dd2792d0f0354379fc8545e8e49fce84967"
+    },
+    {
+      "file": "eureka.tex",
+      "sha256": "b7467199da05a9205e7edc5f493771d5f8f40625a2486204bc6659fc40886f95"
+    },
+    {
+      "file": "experiments/caps.py",
+      "sha256": "27d750125a8da61d2aec22f99d0505d47c729365985a331fd01e583cd7cc1ec9"
+    },
+    {
+      "file": "experiments/finite.py",
+      "sha256": "c7bde52a02ee3c661d0456e5e0c671e7bcc2f5c71bf81112fb46cf9483681b2c"
+    },
+    {
+      "file": "experiments/transition.py",
+      "sha256": "cdf9bc19937e40a2567d28f174a327d9cbe7097c2dcfbe5108842d5cecac30c4"
+    },
+    {
+      "file": "paper/main.tex",
+      "sha256": "d48eb21036efd257363dc5f8f8f2871429964e2a95228c67a4bfa1d22b654a4b"
+    },
+    {
+      "file": "paper/moduli.pdf",
+      "sha256": "55b2c1061107b1b77a95415f42866f159e1265916ad97da7adae355a99b478c2"
+    },
+    {
+      "file": "paper/transition.tex",
+      "sha256": "33a5274567fcfef034545e2d2b1af36a5241d19cacff1d48aa1cffaa074c8902"
+    },
+    {
+      "file": "paper/uniform_low.tex",
+      "sha256": "655ac63f7e84465355f745a1147ee0583dcdf64654a0e849b14823533ff12f2f"
+    },
+    {
+      "file": "paper/uniform_lower.tex",
+      "sha256": "4c1a3de1fb2a480705e25c4555cbb8ecbfb9bbe874425a56781e77eed50beb73"
+    },
+    {
+      "file": "paper/uniform_round.tex",
+      "sha256": "7e35726b979d2093840008952835cabff052ebc20cbc4ce69187a23a6d3fa538"
+    },
+    {
+      "file": "paper/uniform_variance.tex",
+      "sha256": "a70fa9d806b43ffd7559408f6740b2a652631ff36e5d5e15603de34851498c4c"
+    }
+  ],
+  "checks": {
+    "experiments/caps.py": [
+      "rational cap checks 12618"
+    ],
+    "experiments/transition.py": [
+      "3 symbolic identities, 140 joint cases, 55 strict switches, all passed"
+    ],
+    "experiments/finite.py": [
+      "Narrow marginals 140 positive strict binomial tails 30",
+      "Common-uniform checks 775"
+    ]
+  }
+}

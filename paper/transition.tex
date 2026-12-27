@@ -1,0 +1,56 @@
+\section{A uniform bound through the transition}\label{sec:transition}
+
+In this section write $B=\sum_i\mu_i-M$ for the mass off a largest
+coordinate. The next comparison needs no uniform lower bound on the
+slack beyond $\sigma\ge1/4$.
+
+\begin{lemma}[Distance to exact optimizers]\label{lem:exact}
+For $1/4\le\sigma<1$ and $\Delta\le\varepsilon$, the distance to an
+exact optimizing product is at most $56 L_\sigma$ for $0<\varepsilon\le1/16$.
+\end{lemma}
+\begin{proof}
+The elementary bound $2(1-\sigma)$ follows by comparing with the origin
+and using the common means. The singleton with largest mean gives
+$p\le\delta/(\delta+M)+\varepsilon$. Therefore $p(1-e)\ge\delta$ implies
+\begin{equation}\label{eq:off}
+ e\le B+4\varepsilon.
+\end{equation}
+For an optimal vertex the same argument gives $e_*\le B$.
+The clipping comparison above gives $L\le4\varepsilon$ for the original
+law, and $L=0$ for an optimal vertex. The transport estimate
+$W/2\le2e+L$ in the proof of Lemma~\ref{lem:all} only uses the
+prescribed means and nonnegativity, so it applies even when $M>\delta$.
+
+If $B<2g$, then $g>0$ and $h=0$. Comparing both laws with the full
+vertex and using \eqref{eq:off} gives $8B+24\varepsilon\le24 G_\sigma$.
+If $B\ge2g$, we have
+\[
+ \delta-M=B+2\delta-1\ge B/2+h.
+\]
+Here the full vertex is optimal and the integrated bound in
+Lemma~\ref{lem:all} gives
+\[
+ 4\varepsilon\ge L+(B/2+h)e+
+                  \tfrac12\sum_i(\mu_i^2-y_i^2).
+\]
+This controls $he+e^2/8$. Indeed if $e\le2B$, use $Be/2\ge e^2/4$.
+Otherwise the reduction of a largest coordinate exceeds $e/2$.
+Thus $(\sqrt{\varepsilon}+h)e\le(\sqrt{32}+4)\varepsilon
+\le10\varepsilon$. Since $W\le4e+2L$ and $\sqrt{\varepsilon}+h\le2$,
+we have $W\le56\varepsilon/(\sqrt{\varepsilon}+h)$.
+Combining with the total mass bound proves the lemma.
+\end{proof}
+
+\header{Upper bounds in Theorem~\ref{thm:mod}.}
+For $\sigma<1/4$, the trivial bound $2$ suffices for the exact target
+since $L_\sigma\ge1/2$. Thus the exact-target bound holds uniformly.
+For the other two targets, first take the slack floor to be $\sigma_0$
+in the conditional variance and approximation arguments.
+If $M<\sigma_0/2$, use Lemma~\ref{lem:all} with $c=\sigma_0/2$.
+Otherwise Proposition~\ref{prop:continuous} and Lemma~\ref{lem:round}
+give admissible templates at distances at most
+$C_{\sigma_0} a_n(\varepsilon)$ and
+$C_{\sigma_0}(a_n(\varepsilon)+\sqrt\varepsilon)$, respectively,
+since $\log(F(z')/q_A)\le\Delta/\sigma_0$.
+An exact vertex is admissible in each problem. Taking the smaller
+estimate proves all the upper bounds.

@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\input{../eureka.tex}
+\newcommand{\shorttitle}{Three stability moduli for Samuels' inequality}
+\newcommand{\seriesname}{Probability II}
+\hypersetup{pdftitle={Three stability moduli for Samuels' inequality}}
+\colorlet{navy}{ink}
+\newenvironment{thm}{\begin{theorem}}{\end{theorem}}
+\newenvironment{rem}{\begin{remark}}{\end{remark}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\W}{W_1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\euler}{\mathrm e}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bx}{\boldsymbol\mu}
+\newcommand{\bD}{\mathsf B}
+\newcommand{\Fail}{\mathcal F}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ehalf}{\tfrac12}
+\newcommand{\ls}{\lesssim_\sigma}
+\newcommand{\gs}{\gtrsim_\sigma}
+\newcommand{\as}{\asymp_\sigma}
+\newcommand{\header}[1]{\par\medskip\noindent\textcolor{navy}{\textbf{#1}}\enspace}
+\allowdisplaybreaks[2]
+\begin{document}
+\paperheading{PROBABILITY \enspace / \enspace EXTREMAL INEQUALITIES}{Three stability moduli for Samuels' inequality}
+\begin{summary}
+For a sum of independent nonnegative variables with prescribed means,
+how close must a near extremizer of Samuels' inequality be to a
+structured product distribution? We use the sum of marginal Wasserstein
+distances of order one. We obtain sharp orders jointly in the dimension,
+the probability deficit and a lower bound on the relative slack. We
+compare three targets, allowing fractional allocations, allowing only
+vertices, or insisting on exact optimizers. In the last case a change
+of optimal vertex can prevent convergence even in two dimensions.
+The exact-optimizer transition occurs in a window of width comparable to the square
+root of the deficit around slack $1/2$. Two ingredients are a
+dimension-free conditional variance bound and a one-sided estimate
+that recovers marginal deviations with a logarithmic gain.
+\end{summary}
+
+\section{Setup and results}
+Throughout $n\ge2$. The $X_i$ are independent, nonnegative, with
+$\mu_i=\E X_i$. We normalize the threshold to $1$ and assume
+\[
+ \delta=1-\sum_i\mu_i\ge \sigma>0,\qquad
+ S=\sum_i X_i,\quad \Fail=\{S<1\},\quad p=\Pp(\Fail).
+\]
+Initially take $\sigma\in(0,1)$ fixed. We use $\ls,\gs,\as$ for
+one-sided or two-sided bounds with constants depending only on $\sigma$.
+We will then allow $\sigma$ to vary. For $0\le z_i\le\mu_i$, put
+\[
+ D_z=\delta+\sum_i z_i,\qquad
+ F(z)=\prod_i(1-z_i/D_z),\qquad
+ N_z=\Law\bigl((\mu_i-z_i+D_z B_i)_{i=1}^n\bigr),
+\]
+where the $B_i$ are independent Bernoulli variables with probabilities
+$z_i/D_z$. Exactly the all-zero configuration of these variables belongs
+to $\Fail$, so $N_z$ has probability $F(z)$ there.
+Write $U^A_i=\mu_i\one_{\{i\in A\}}$, $M_A=N_{U^A}$,
+$q_A=F(U^A)$ for each subset $A\subseteq[n]$, including the empty set.
+The classical question of Samuels \cite{sam}, settled by Ling
+\cite[Theorem 1.1]{ling}, gives
+\[
+ p\ge q_*:=\min_A q_A,\qquad \Delta=p-q_*.
+\]
+Ling states the minimum for suffixes after sorting. These are among
+the subsets above, and conversely every subset gives a feasible product,
+so the two minima coincide. In particular $q_*\ge\delta\ge\sigma$
+by Markov's inequality.
+For products let $d$ be the sum of the coordinatewise $1$-Wasserstein
+distances, equivalently transport with the $\ell^1$ cost.
+
+For $0<\varepsilon<1/\euler$ let
+\[
+ a_n(\varepsilon)=\varepsilon
+     \max\left\{1,\sqrt{n/\log(1/\varepsilon)}\right\}.
+\]
+Let $\mathcal C_n(\varepsilon)$ be the worst, over all admissible means
+and product laws with $\Delta\le\varepsilon$, of the distance to the
+nearest $N_z$. Define $\mathcal V_n(\varepsilon)$ similarly using
+vertices $M_A$ only. These are distances to the indicated families,
+including templates whose probability may exceed the optimum.
+The upper bounds below will allow only templates of probability at most $p$.
+
+We also use $\mathcal E_n(\varepsilon)$ for the same supremum with
+the target restricted to vertices for which $q_A=q_*$. These are
+the exact extremizers. We include a short justification in
+Section~\ref{sec:var}. The means in a comparison always agree.
+
+\begin{thm}[Uniform transition]\label{thm:mod}
+Fix $0<\sigma_0<1$. Uniformly for $\sigma_0\le\sigma<1$, $n\ge2$ and
+$0<\varepsilon\le\varepsilon_0(\sigma_0)$, put
+\[
+ g=(1-2\sigma)_+,\quad h=(2\sigma-1)_+,\qquad
+ G_\sigma=g+\frac{\varepsilon}{\sqrt\varepsilon+h},\qquad
+ L_\sigma=\min\{1-\sigma,G_\sigma\}.
+\]
+With constants depending only on $\sigma_0$,
+\begin{equation}\label{eq:mod}
+\begin{aligned}
+ \mathcal C_n(\varepsilon)&\asymp_{\sigma_0}
+      \min\{a_n(\varepsilon), L_\sigma\},\\
+ \mathcal V_n(\varepsilon)&\asymp_{\sigma_0}
+      \min\{a_n(\varepsilon)+\sqrt{\varepsilon},L_\sigma\},\\
+ \mathcal E_n(\varepsilon)&\asymp_{\sigma_0} L_\sigma .
+\end{aligned}
+\end{equation}
+The first two estimates also hold if the target must have failure
+probability at most $p$. For the exact target alone we have explicit
+absolute bounds for every $0<\sigma<1$, $0<\varepsilon\le1/16$,
+\[
+ L_\sigma/70\le\mathcal E_n(\varepsilon)\le 56 L_\sigma .
+\]
+Neither numerical constant is asserted to be sharp.
+\end{thm}
+
+For fixed $\sigma$ the theorem specializes to the following orders,
+suppressing the argument of $a_n$. The last column concerns positive deficits. At zero deficit all
+three distances vanish. It illustrates the
+cost of insisting on an exact optimizer near a change of active set.
+\[
+\begin{array}{c|ccc}
+ &\mathcal C_n&\mathcal V_n&\mathcal E_n\\ \hline
+0<\sigma<1/2
+ & \min\{1,a_n\}&\min\{1,\sqrt{\varepsilon}+a_n\}&1\\[2pt]
+\sigma=1/2
+ &\min\{\sqrt{\varepsilon},a_n\}&\sqrt{\varepsilon}&\sqrt{\varepsilon}\\[2pt]
+1/2<\sigma<1
+ &\varepsilon&\varepsilon&\varepsilon
+\end{array}
+\]
+For example, moving the slack floor to the right of $1/2$ by more
+than $\sqrt{\varepsilon}$ changes the exact-optimizer cost from the
+square-root scale to order $\varepsilon/(2\sigma-1)$, until the total
+mass constraint becomes dominant.
+
+\begin{cor}\label{cor:cost}
+For fixed $0<\sigma<1/2$, the least constants valid for all admissible
+laws in the two estimates
+\[
+ \inf_{F(z)\le p}d(\Law(X),N_z)\le C_n\Delta,\qquad
+ \inf_{q_A\le p}d(\Law(X),M_A)\le H_n\sqrt{\Delta}
+\]
+satisfy
+$C_n\as\sqrt{n/\log(\euler n)}$ and
+$H_n\as(n/\log(\euler n))^{1/4}$.
+\end{cor}
+\begin{proof}
+For large $n$, take $\varepsilon=\sqrt{\log n/n}$ for the lower bounds.
+For smaller deficits, $\log(1/\Delta)$ is at least a constant multiple
+of $\log n$, so Theorem~\ref{thm:mod} gives both upper bounds.
+For larger deficits use $d\le2$. Finitely many small $n$ are covered by
+adjusting the constants. Exact equality at $\Delta=0$ follows by
+compactness of the finite-dimensional parameter boxes and the bounds as
+$\varepsilon\downarrow0$.
+\end{proof}
+
+\header{Prior work and method.}
+We use the conditional-mean refinement and the covariance identity of
+Han and Nie \cite{han}. Related stability statements in the literature
+on matching concern, in particular, the threshold events of independent
+identically distributed variables \cite[Lemma 14]{iar},
+\cite[Proposition 7.1]{wen}. We compare marginal laws and allow unequal
+means. The original probability bound and the classification of equality
+in the conditional refinement \cite[Theorem 1.3]{han} are prior results.
+
+Our proof groups low-mean variables to bound a conditional variance.
+We recombine independent samples from the conditional law to separate
+low and high values. We control the centered sum of the low variables
+and correct the template when one high coordinate dominates.
+A change of measure gives the dimension dependence. Rounding all
+allocations with one shared uniform variable gives a vertex.
+A separate comparison with exact extrema resolves the transition
+as the slack varies.
+
+\input{uniform_variance}
+\input{uniform_low}
+\input{uniform_round}
+\input{transition}
+\input{uniform_lower}
+\draftnote
+\begin{thebibliography}{9}
+\bibitem{ling} Z. Ling. On Samuels' conjecture.
+\href{https://arxiv.org/abs/2608.18392v2}{arXiv:2608.18392v2} (2026).
+\bibitem{han} Y. Han and Z. Nie. A sharp refinement of Samuels' inequality
+via cap moves. \href{https://arxiv.org/abs/2608.22816v2}{arXiv:2608.22816v2}
+(2026), Theorem 1.2 and Lemmas 2.2 and 2.5.
+\bibitem{sam} S. M. Samuels. On a Chebyshev-type inequality for sums of
+independent random variables. \emph{Annals of Mathematical Statistics}
+37 (1966), 248--259. \href{https://doi.org/10.1214/aoms/1177699614}{Publisher record}.
+\bibitem{iar} E. Iarovikova, M. Koshelev, A. Kupavskii, F. Noskov,
+Y. Shubin, G. Sokolov, N. Terekhov and A. Tian.
+The Erd\H{o}s matching conjecture for large $n$. \arxiv{2612.23446v1} (2026).
+\bibitem{wen} J. Wen and B. Lv.
+The Erd\H{o}s matching theorem for large $s$. \arxiv{2612.23585v1} (2026).
+\end{thebibliography}
+\end{document}
