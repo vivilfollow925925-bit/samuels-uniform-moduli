@@ -7,7 +7,7 @@
     },
     {
       "file": "eureka.tex",
-      "sha256": "b7467199da05a9205e7edc5f493771d5f8f40625a2486204bc6659fc40886f95"
+      "sha256": "3783b7a124c977ab495fa7ba4bfaeb217476351b55b051af0dd2ca22348b5dff"
     },
     {
       "file": "experiments/caps.py",
@@ -27,7 +27,7 @@
     },
     {
       "file": "paper/moduli.pdf",
-      "sha256": "55b2c1061107b1b77a95415f42866f159e1265916ad97da7adae355a99b478c2"
+      "sha256": "55e7cd846d4b00b766230d73b63f8be34dd273def2acbfb1bed84015e1a3e44c"
     },
     {
       "file": "paper/transition.tex",

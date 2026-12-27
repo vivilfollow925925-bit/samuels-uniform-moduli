@@ -41,4 +41,4 @@ python check.py
 
 Use Python 3.10 or newer. The checks cover 12,618 cap moves, three symbolic identities, 140 joint parameter cases including 55 strict switches, 140 binomial examples and 775 rounding checks. They record exact rational or symbolic comparisons. Typeset with two passes of `pdflatex main.tex` from [paper](paper/).
 
-This AI-assisted preprint has undergone internal mathematical checks. Finite tests do not establish a general theorem. There has been no external peer review, full formal verification or determination of priority. [Research index](https://github.com/vivilfollow925925-bit/eureka-research)
+This preprint has undergone internal mathematical checks. Finite tests do not establish a general theorem. There has been no external peer review, full formal verification or determination of priority. [Research index](https://github.com/vivilfollow925925-bit/eureka-research)
